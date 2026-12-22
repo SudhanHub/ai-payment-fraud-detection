@@ -1,17 +1,22 @@
-# FinGuard AI — Real-Time Payment Fraud Detection & Risk Scoring System
+<img width="1903" height="898" alt="image" src="https://github.com/user-attachments/assets/959cc915-9e5e-44f7-b2ad-2354c67778b1" /># FinGuard AI — Real-Time Payment Fraud Detection & Risk Scoring System
 
-An end-to-end FinTech risk scoring engine and interactive Streamlit dashboard developed for real-time digital payment fraud detection.
+Academic prototype built for the MBA (AI & ML) program at Dr. D. Y. Patil Vidyapeeth, Centre For Online Learning (DPU COL), Pune, in industry collaboration with Enterslice, Noida (facilitated via Qollabb).
 
-- **Live Dashboard:** https://ai-payment-fraud-detection.streamlit.app
-- **Champion Model:** Random Forest Classifier (F1-Score: 0.8974, Precision: 92.10%, ROC-AUC: 0.9820) trained on 100,000 PaySim transactions.
+> **Prototype Notice:** This system is trained and evaluated on the **synthetic PaySim dataset (100,000 rows)**. It is an academic demonstration prototype, not a production-ready banking system. Probability outputs are uncalibrated and mapped onto a 0–100 risk score.
 
 ## Key Features
-- **3-Tier Dynamic Risk Scoring (0–100):** Automated triage into Allow, Step-Up Verification, and High-Risk Alert queues.
-- **Configurable Alert Threshold:** Interactive sidebar slider (0.10 to 0.95) to calibrate fraud sensitivity.
-- **Explainable AI (XAI):** Factor-level breakdown chart showing exact risk drivers per transaction.
-- **Live Audit Database & Batch Scoring:** SQLite persistence for transaction/alert logs alongside bulk CSV analysis and a 7-model benchmark.
+- **Hybrid Risk Scoring:** Combines the uncalibrated Random Forest probability with domain heuristic risk factors using `max(model_prob, heuristic_prob)`.
+- **Dynamic 3-Tier Triage (Configurable Cutoff 0.10–0.95, Default 0.50):**
+  - `0–29`: **LOW** (`ALLOW TRANSACTION`)
+  - `30 to Cutoff−1`: **MEDIUM** (`STEP-UP OTP VERIFICATION`)
+  - `≥ Cutoff`: **HIGH** (`BLOCK / FLAG FOR REVIEW`)
+- **Explainable AI & Audit Log:** Real-time risk factor breakdown, batch CSV scoring, 7-model benchmarking tab, and single-node SQLite audit logging (`fraud_system.db`).
+
+## Live Prototype
+- **Streamlit App:** https://ai-payment-fraud-detection.streamlit.app
+- **GitHub Repository:** https://github.com/SudhanHub/ai-payment-fraud-detection
 
 ## Run Locally
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
